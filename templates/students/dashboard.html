@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-5 mt-4">
+    <div class="col-12">
+        <h1 class="fw-bold text-main">CampusPulse</h1>
+        <p class="text-dim">Welcome, {{ user.username|default:"Guest"|title }}. System diagnostics and student metrics are live.</p>
+    </div>
+</div>
+
+<!-- Glass Stats Row -->
+<div class="row g-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="record-card h-100">
+            <div class="text-dim small fw-bold mb-2">TOTAL STUDENTS</div>
+            <div class="h2 mb-0 fw-bold text-main">{{ total_students }}</div>
+            <i class="fas fa-users stat-icon text-accent"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="record-card h-100">
+            <div class="text-dim small fw-bold mb-2">ACTIVE SESSIONS</div>
+            <div class="h2 mb-0 fw-bold text-main">{{ active_students }}</div>
+            <i class="fas fa-user-check stat-icon text-success"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="record-card h-100">
+            <div class="text-dim small fw-bold mb-2">ACHIEVEMENTS</div>
+            <div class="h2 mb-0 fw-bold text-main">{{ total_achievements }}</div>
+            <i class="fas fa-award stat-icon text-info"></i>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="record-card h-100">
+            <div class="text-dim small fw-bold mb-2">PENDING REVIEWS</div>
+            <div class="h2 mb-0 fw-bold text-main text-warning">{{ pending_achievements }}</div>
+            <i class="fas fa-clock stat-icon text-warning"></i>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 g-4">
+    <div class="col-lg-8">
+        <div class="record-card h-100">
+            <h5 class="fw-bold mb-4 text-accent"><i class="fas fa-bolt me-2"></i>Quick Operations</h5>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="p-4 rounded-4" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);">
+                        <h6 class="fw-bold text-main">Student Enrollment</h6>
+                        <p class="small text-dim">Add a new record to the master database.</p>
+                        <a href="{% url 'student_create' %}" class="btn btn-primary btn-sm rounded-pill px-3">Execute Add</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4 rounded-4" style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border);">
+                        <h6 class="fw-bold text-main">Log Achievement</h6>
+                        <p class="small text-dim">Record a new student milestone.</p>
+                        <a href="{% url 'achievement_create' %}" class="btn btn-outline-info btn-sm rounded-pill px-3">Log Entry</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="record-card h-100">
+            <h5 class="fw-bold mb-4 text-main">System Status</h5>
+            <div class="d-flex align-items-center mb-3">
+                <span class="status-dot status-Active me-3"></span>
+                <span class="small text-main">Database: Connected</span>
+            </div>
+            <div class="d-flex align-items-center mb-3">
+                <span class="status-dot status-Active me-3" style="background: var(--accent-glow);"></span>
+                <span class="small text-main">Encryption: Active</span>
+            </div>
+            <hr class="border-secondary opacity-25 my-4">
+            <div class="p-3 rounded-4 bg-primary bg-opacity-10 border border-primary border-opacity-25">
+                <p class="x-small text-dim mb-0">CampusPulse v2.0 - Running on optimized SQL architecture.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

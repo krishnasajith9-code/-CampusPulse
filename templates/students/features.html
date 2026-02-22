@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-5 mt-4">
+    <div class="col-12">
+        <h1 class="fw-bold text-main">Key Advanced Features</h1>
+        <p class="text-dim">A deep dive into the engineering intelligence behind CampusPulse.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Feature 1 -->
+    <div class="col-md-6">
+        <div class="record-card h-100">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="p-3 rounded-4" style="background: rgba(14, 165, 233, 0.1); color: var(--accent-glow);">
+                    <i class="fas fa-chart-line fa-2x"></i>
+                </div>
+                <h4 class="fw-bold mb-0 text-main">1. Real-Time Dashboard – Analytics Hub</h4>
+            </div>
+            <div class="ps-1">
+                <h6 class="text-accent fw-bold small mb-2">OVERVIEW</h6>
+                <p class="small text-dim mb-4">The Real-Time Dashboard acts as a dynamic summary page that provides an instant “pulse check” of the institution.</p>
+                
+                <h6 class="text-accent fw-bold small mb-2">WORKING MECHANISM</h6>
+                <p class="small text-dim mb-4">Instead of simply listing records, the dashboard utilizes <strong>Django ORM Aggregations</strong> to perform real-time database calculations. It dynamically computes Total Students vs. Active Students and Achievement Success Rates.</p>
+                
+                <h6 class="text-accent fw-bold small mb-2">VALUE TO THE INSTITUTION</h6>
+                <ul class="small text-dim list-unstyled">
+                    <li><i class="fas fa-check-circle me-2 text-success"></i> Eliminates manual counting</li>
+                    <li><i class="fas fa-check-circle me-2 text-success"></i> Improves decision-making through instant analytics</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="col-md-6">
+        <div class="record-card h-100">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="p-3 rounded-4" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                    <i class="fas fa-user-shield fa-2x"></i>
+                </div>
+                <h4 class="fw-bold mb-0 text-main">2. Moderation Workflow for Achievements</h4>
+            </div>
+            <div class="ps-1">
+                <h6 class="text-accent fw-bold small mb-2">OVERVIEW</h6>
+                <p class="small text-dim mb-4">This feature introduces a structured verification system that converts a simple achievement entry into a formally approved institutional record.</p>
+                
+                <h6 class="text-accent fw-bold small mb-2">WORKING MECHANISM</h6>
+                <p class="small text-dim mb-4">In the Achievement Model, a status field was introduced with predefined choices (Pending, Approved, Rejected). Administrators review and update the status with a single action via dedicated views.</p>
+                
+                <h6 class="text-accent fw-bold small mb-2">VALUE TO THE INSTITUTION</h6>
+                <ul class="small text-dim list-unstyled">
+                    <li><i class="fas fa-check-circle me-2 text-success"></i> Prevents students from self-approving achievements</li>
+                    <li><i class="fas fa-check-circle me-2 text-success"></i> Maintains data authenticity and integrity</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="col-md-6">
+        <div class="record-card h-100">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="p-3 rounded-4" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                    <i class="fas fa-terminal fa-2x"></i>
+                </div>
+                <h4 class="fw-bold mb-0 text-main">3. Hybrid Management System (Web + CLI)</h4>
+            </div>
+            <div class="ps-1">
+                <h6 class="text-accent fw-bold small mb-2">OVERVIEW</h6>
+                <p class="small text-dim mb-4">This feature introduces a dual-interface database management approach to ensure operational continuity.</p>
+                
+                <h6 class="text-accent fw-bold small mb-2">WORKING MECHANISM</h6>
+                <p class="small text-dim mb-4">The Frontend provides a modern Glassmorphism UI, while a separate CLI script (<code>mysql_menu_crud.py</code>) allows direct database interaction using raw SQL queries.</p>
+                
+                <h6 class="text-accent fw-bold small mb-2">VALUE TO THE INSTITUTION</h6>
+                <ul class="small text-dim list-unstyled">
+                    <li><i class="fas fa-check-circle me-2 text-success"></i> Acts as a fail-safe system</li>
+                    <li><i class="fas fa-check-circle me-2 text-success"></i> Ensures uninterrupted data management during server downtime</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature 4 -->
+    <div class="col-md-6">
+        <div class="record-card h-100">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="p-3 rounded-4" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                    <i class="fas fa-eye fa-2x"></i>
+                </div>
+                <h4 class="fw-bold mb-0 text-main">4. Automated UI Feedback – Status Indicators</h4>
+            </div>
+            <div class="ps-1">
+                <h6 class="text-accent fw-bold small mb-2">OVERVIEW</h6>
+                <p class="small text-dim mb-4">This feature enhances usability by introducing a visual status-tracking mechanism within the user interface.</p>
+                
+                <h6 class="text-accent fw-bold small mb-2">WORKING MECHANISM</h6>
+                <p class="small text-dim mb-4">Custom CSS classes (<code>status-Active</code>, <code>status-Inactive</code>) use color and glow indicators. Active students get a green glowing indicator, while inactive ones get a grey indicator.</p>
+                
+                <h6 class="text-accent fw-bold small mb-2">VALUE TO THE INSTITUTION</h6>
+                <ul class="small text-dim list-unstyled">
+                    <li><i class="fas fa-check-circle me-2 text-success"></i> Quick visual identification of student status</li>
+                    <li><i class="fas fa-check-circle me-2 text-success"></i> Improves system usability through glance-based recognition</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

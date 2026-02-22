@@ -1,0 +1,113 @@
+:root {
+    --bg-deep: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --accent-glow: #0ea5e9;
+    --text-main: #f1f5f9;
+    --text-dim: #94a3b8;
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at top right, #1e293b, transparent);
+}
+
+/* Floating Dock Navigation */
+.main-dock {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    margin: 20px auto;
+    padding: 12px 24px;
+    width: fit-content;
+    display: flex;
+    gap: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+}
+
+.dock-item {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dock-item:hover, .dock-item.active {
+    color: var(--accent-glow);
+    transform: scale(1.05);
+}
+
+/* Unique Student Record List (Stacked) */
+.student-record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px 0;
+}
+
+.record-card {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.record-card:hover {
+    border-color: var(--accent-glow);
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-Active { background: #10b981; box-shadow: 0 0 10px #10b981; }
+.status-Inactive { background: #64748b; }
+
+.btn-action-hub {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border);
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.btn-action-hub:hover {
+    background: var(--accent-glow);
+    color: white;
+}
+
+/* Search Area */
+.search-hub {
+    max-width: 600px;
+    margin: 40px auto;
+}
+
+.search-input-fancy {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: white !important;
+    border-radius: 15px !important;
+    padding: 15px 25px !important;
+}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container h-100">
+    <div class="row h-100 justify-content-center align-items-center" style="min-height: 80vh;">
+        <div class="col-md-5 col-lg-4">
+            <div class="record-card p-5 text-center shadow-lg" style="background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1);">
+                <div class="mb-4">
+                    <i class="fas fa-fingerprint fa-3x text-accent mb-3"></i>
+                    <h3 class="fw-bold text-main">CampusPulse</h3>
+                    <p class="text-dim small">Secure Academic Access Portal</p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if form.errors %}
+                        <div class="alert alert-danger py-2 small rounded-3 mb-3 border-0 bg-danger bg-opacity-25 text-danger">
+                            Invalid credentials. Please try again.
+                        </div>
+                    {% endif %}
+
+                    <div class="form-floating mb-3">
+                        <input type="text" name="username" class="form-control search-input-fancy" id="id_username" placeholder="Username" required>
+                        <label for="id_username" class="text-dim">Username</label>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <input type="password" name="password" class="form-control search-input-fancy" id="id_password" placeholder="Password" required>
+                        <label for="id_password" class="text-dim">Password</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-sm mb-3">
+                        <i class="fas fa-sign-in-alt me-2"></i> Authenticate
+                    </button>
+                    
+                    <div class="mt-3">
+                        <a href="#" class="text-dim x-small text-decoration-none hover-text-main">Forgot Password?</a>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="text-center mt-4 text-dim x-small opacity-50">
+                &copy; 2026 CampusPulse System. Authorized Access Only.
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Specific overrides for the login form to look perfect */
+    .form-floating > .form-control:focus ~ label,
+    .form-floating > .form-control:not(:placeholder-shown) ~ label {
+        color: var(--accent-glow) !important;
+        transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+    }
+    .form-floating > label {
+        padding-left: 1.5rem;
+    }
+</style>
+{% endblock %}

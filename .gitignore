@@ -1,0 +1,21 @@
+# Django and Python files to ignore
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+.env
+media/
+*.log
+
+# Environment files
+CampusPulse_env/
+env/
+venv/
+ENV/
+.venv/
+
+# VS Code and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
